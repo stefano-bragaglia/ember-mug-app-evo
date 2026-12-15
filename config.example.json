@@ -13,6 +13,8 @@
   "notify_on_perfect": true,
   "notify_low_battery": true,
   "low_battery_percent": 20,
+  "notify_left_behind": true,
+  "notify_left_behind_min": 20,
   "led_colour": null,
   "sync_unit_to_mug": true,
   "auto_schedule": false,

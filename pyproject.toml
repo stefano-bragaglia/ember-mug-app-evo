@@ -1,0 +1,121 @@
+[project]
+name = "ember-mug-app"
+version = "2.1.0"
+description = "macOS menu bar app and CLI for Ember smart mugs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Stefano Bragaglia", email = "stefano-bragaglia@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+classifiers = [
+    "Environment :: MacOS X",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "bleak>=1.0",
+    "python-ember-mug>=1.6.0b2",
+    "pyobjc-core>=13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-cocoa>=13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-webkit>=13.1; sys_platform == 'darwin'",
+    "rumps>=0.4.0; sys_platform == 'darwin'",
+]
+
+[project.urls]
+Repository = "https://github.com/gwhillhouse/ember-mug-app"
+
+[project.scripts]
+ember-mug-app = "ember_mug_app.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "pytest-cov>=6",
+    "ruff>=0.17",
+    "pyrefly>=1.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src"]
+extend-exclude = [".idea", "build", "docs"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D105", # docstring in magic methods (dunders are not documented)
+    "D107", # docstring in __init__ (the class docstring covers it)
+    "EM", # exception message must not be a string literal
+    "TRY003", # long messages outside the exception class
+    "CPY", # copyright header
+    "COM812", # trailing comma (conflicts with the formatter)
+    "T201", # print
+    "S101", # assert
+    "PLR2004", # magic values in comparisons
+    "PLR0913", # too many arguments
+    "E501", # line too long (the formatter handles it)
+    "S603", # subprocess calls run fixed macOS tools (open, launchctl, osascript) with no untrusted input
+    "S607", # ... found by name on PATH, as on any Mac
+    "RUF001", # typographic characters (– … ° →) in UI text are deliberate
+    "RUF002", # ... and in docstrings
+    "DTZ", # naive datetimes: the app deliberately works in the user's local wall-clock time
+]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"src/ember_mug_app/views.py" = ["N802", "ARG001", "ARG002"] # AppKit dictates these selector names and signatures
+"tests/**" = [
+    "D", "S311", "PT", "PLR6301", "SLF001", "PLC0415",
+    "ANN401", # fixtures and fakes are duck-typed
+    "ARG", # fakes must match the signature of what they replace; fixtures are requested for their side effects
+    "INP001", # tests/ is a folder of scripts, not a package
+    "FBT", # fakes copy the real signatures (response=True...) and tests are parametrised by flags
+    "ASYNC109", # a fake of find_device keeps its timeout parameter
+    "PLR0917", # test helpers take many positional values for readability
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=ember_mug_app --cov-report=term-missing:skip-covered --cov-fail-under=90"
+
+[tool.coverage.run]
+source = ["ember_mug_app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.pyrefly]
+preset = "strict"
+project-includes = ["src", "tests"]
+python-version = "3.14"
+search-path = ["src", "stubs", "tests"]
+
+[tool.pyrefly.errors]
+unused-call-result = false
+
+[[tool.pyrefly.sub-config]]
+matches = "tests/**"
+
+[tool.pyrefly.sub-config.errors]
+implicit-any-lambda = false # fakes are written as one-line lambdas
+implicit-any-empty-container = false # recorders start as empty lists

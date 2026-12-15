@@ -12,11 +12,13 @@
 # @raycast.argument1 { "type": "text", "placeholder": "temp (optional)", "optional": true }
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHON="${EMBER_MUG_PYTHON:-$HOME/.local/pipx/venvs/python-ember-mug/bin/python}"
-[ -x "$PYTHON" ] || PYTHON="$APP_DIR/.venv/bin/python"
-[ -x "$PYTHON" ] || PYTHON="python3"
+PYTHON="${EMBER_MUG_PYTHON:-$APP_DIR/.venv/bin/python}"
+if [ ! -x "$PYTHON" ]; then
+    echo "Run 'uv sync' in $APP_DIR first"
+    exit 1
+fi
 
 if [ -n "$1" ]; then
-    "$PYTHON" "$APP_DIR/ember_mug_app.py" --set-temp "$1" >/dev/null && sleep 1
+    "$PYTHON" -m ember_mug_app --set-temp "$1" >/dev/null && sleep 1
 fi
-"$PYTHON" "$APP_DIR/ember_mug_app.py" --status --brief 2>&1
+"$PYTHON" -m ember_mug_app --status --brief 2>&1

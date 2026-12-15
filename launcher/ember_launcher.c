@@ -4,8 +4,7 @@
  * talks to CoreBluetooth is the signed app bundle itself. A bash launcher that spawns a bare python
  * gives macOS no app identity, and macOS then never shows the pairing "Connection Request" dialog.
  *
- * Compile-time defines (set by build_app.sh): PYTHON_BIN, PYTHON_LIB, PROJECT_DIR, LOG_FILE and APP_SCRIPT
- * (path of the script to run; when it is not defined, `-m ember_mug_app` is run instead).
+ * Compile-time defines (set by build_app.sh): PYTHON_BIN, PYTHON_LIB, PROJECT_DIR, LOG_FILE.
  */
 #include <dlfcn.h>
 #include <stdio.h>
@@ -35,11 +34,6 @@ int main(void) {
         return 1;
     }
     /* argv[0] is the venv's python so that site.py finds pyvenv.cfg and the venv's site-packages. */
-#ifdef APP_SCRIPT
-    char *argv[] = {PYTHON_BIN, "-u", APP_SCRIPT, NULL};
-    return py_main(3, argv);
-#else
     char *argv[] = {PYTHON_BIN, "-u", "-m", "ember_mug_app", NULL};
     return py_main(4, argv);
-#endif
 }

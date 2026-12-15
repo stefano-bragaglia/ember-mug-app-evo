@@ -1,41 +1,17 @@
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-*.egg-info/
-dist/
-build/
-
-# Virtual environments
-venv/
-env/
 .venv/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# macOS
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 .DS_Store
-*.app
+# Personal settings: holds your mug's Bluetooth address
+/config.json
 
-# Config (holds your mug's address)
-config.json
-
-# Logs
-*.log
-
-# Superseded drafts, captures and screenshots
-archive/
-
-# Cowork session output folder and versioned deploy copies
-Claude outputs/
-*.v[0-9]*.py
-*.v[0-9]*.md
-*.v[0-9]*.sh
-*.v[0-9]*.txt
-*.bak
+# Local only: coverage data, private captures and drafts, the app icon
+.coverage
+*.pklg
+notes/
+launcher/AppIcon.icns
