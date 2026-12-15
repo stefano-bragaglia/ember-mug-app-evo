@@ -3,11 +3,31 @@
 ## Unreleased
 
 ### Fixed
-- **The mug is now paired on macOS.** Before, the mug connected but macOS never stored a pairing, so it only reconnected while in pairing mode. macOS pairs when a protected value is read (the app does this on connect) and then asks the user to confirm with a "Connection Request" dialog, but only shows it to a signed app bundle registered as a regular app. The bundle now has a native launcher that runs Python in its own process and is no longer marked `LSUIElement` (the app still hides its Dock icon in code).
-- Once the mug is paired, macOS keeps its own connection to it and the mug stops advertising, so a scan can't see it. The app now also looks among the devices macOS already holds connected, and attaches to the mug there.
+- **The mug is now paired on macOS.** Before, the mug connected but macOS never stored a pairing, so it only reconnected while in pairing mode. macOS pairs when a protected value is read (the DSK, now read again on every connect) and then asks the user to confirm with a "Connection Request" dialog, but only shows it to a signed app bundle registered as a regular app. The bundle now has a native launcher that runs Python in its own process and is no longer marked `LSUIElement` (the app still hides its Dock icon in code).
 
 ### Changed
-- `build_app.sh` needs the Xcode Command Line Tools to build the native launcher; without them it falls back to the old bash launcher.
+- Removed the setup window (and *Set Up Mug…*, *Reconnect* in the menu, and `--setup`): the app finds the mug by itself, remembers its address, and macOS asks to confirm pairing on first connect. Units and the name are in the menu.
+- Removed the unreachable "Temperature History" window and merged duplicated helpers in the drink-log renderers. Added 450+ tests (coverage 19% → 94%).
+- Stricter tooling, checked in CI: Ruff with every rule enabled (McCabe complexity at most 5, docstrings on everything public), `pyrefly` in strict mode, and a 90% coverage gate. Long functions were split into small ones, and a few options (`use_f`, `burst`, `enabled`…) are now keyword-only.
+- Fixed: a drink the app saw being poured was ended by the mug's own "filling" record that followed, leaving an empty "next pour" drink and losing the app's more accurate pour time.
+- Fixed: *Drink Log…* and `--drink-report` failed if the support folder didn't exist yet.
+- The installed app runs from its own copy of Python and the package in `~/Library/Application Support/EmberMug/runtime` (created by `build_app.sh`), so it no longer reads the checkout and macOS doesn't ask for Documents access when the checkout lives there. Rebuild after changing the code.
+- `build_app.sh` needs the Xcode Command Line Tools to build the native launcher, and adds the app icon.
+
+## 2.1.0 — 2026-12-13
+
+### Changed
+- Code moved into the `src/ember_mug_app/` package and split into modules; run it with `ember-mug-app` or `python -m ember_mug_app`.
+- `config.json` moved to `~/Library/Application Support/EmberMug/`; an existing one is copied on first use.
+- Dependencies are declared only in `pyproject.toml` and locked in `uv.lock`; `requirements.txt` and the inline script metadata are gone.
+- `build_app.sh` runs `uv sync` itself and takes the bundle version from the package. `raycast/ember-mug.sh` uses `.venv` (or `EMBER_MUG_PYTHON`), no longer pipx or the system Python.
+
+### Added
+- Tests, Ruff configuration and a CI workflow.
+
+### Fixed
+- The "drink left untouched" notification could stay silent after the drink had left the target temperature once.
+- Replaced the deprecated `datetime.utcnow()`.
 
 ## 2.0.0 — 2026-09-15
 

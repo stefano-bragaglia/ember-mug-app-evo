@@ -1,6 +1,6 @@
 # How the mug talks: firmware, Bluetooth, and what the app actually does
 
-Everything below was read live from an Ember Mug 2 (14 oz) on 2026-09-15 with `ember_mug_app.py --dump-gatt`, cross-checked against the two public reverse-engineering efforts: [orlopau/ember-mug](https://github.com/orlopau/ember-mug) (decompiled the Android app) and [sopelj/python-ember-mug](https://github.com/sopelj/python-ember-mug) (the library this app is built on).
+Everything below was read live from an Ember Mug 2 (14 oz) on 2026-09-15 with `ember-mug-app --dump-gatt`, cross-checked against the two public reverse-engineering efforts: [orlopau/ember-mug](https://github.com/orlopau/ember-mug) (decompiled the Android app) and [sopelj/python-ember-mug](https://github.com/sopelj/python-ember-mug) (the library this app is built on).
 
 ## The hardware, from the outside
 
