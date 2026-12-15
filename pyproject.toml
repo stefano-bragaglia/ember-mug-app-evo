@@ -75,6 +75,8 @@ force-single-line = true
 convention = "pep257"
 
 [tool.ruff.lint.per-file-ignores]
+# Stubs mirror the names and loose types of third-party APIs (objc.super, Any), so they cannot follow our rules.
+"stubs/**" = ["A001", "ANN401"]
 "src/ember_mug_app/views.py" = ["N802", "ARG001", "ARG002"] # AppKit dictates these selector names and signatures
 "tests/**" = [
     "D", "S311", "PT", "PLR6301", "SLF001", "PLC0415",
