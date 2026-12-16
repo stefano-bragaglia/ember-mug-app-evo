@@ -16,7 +16,7 @@ classifiers = [
 ]
 dependencies = [
     "bleak>=1.0",
-    "python-ember-mug>=1.6.0b2",
+    "python-ember-mug>=1.5.1",
     "pyobjc-core>=13.1; sys_platform == 'darwin'",
     "pyobjc-framework-cocoa>=13.1; sys_platform == 'darwin'",
     "pyobjc-framework-webkit>=13.1; sys_platform == 'darwin'",

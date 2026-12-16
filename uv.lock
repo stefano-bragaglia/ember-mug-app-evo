@@ -278,7 +278,7 @@ requires-dist = [
     { name = "pyobjc-core", marker = "sys_platform == 'darwin'", specifier = ">=13.1" },
     { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'", specifier = ">=13.1" },
     { name = "pyobjc-framework-webkit", marker = "sys_platform == 'darwin'", specifier = ">=13.1" },
-    { name = "python-ember-mug", specifier = ">=1.6.0b2" },
+    { name = "python-ember-mug", specifier = ">=1.5.1" },
     { name = "rumps", marker = "sys_platform == 'darwin'", specifier = ">=0.4.0" },
 ]
 
@@ -473,15 +473,15 @@ wheels = [
 
 [[package]]
 name = "python-ember-mug"
-version = "1.6.0b2"
+version = "1.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bleak" },
     { name = "bleak-retry-connector" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2f/c1/53eda026373a62ef61c9df5cf3f39caa2b6747f517cbbdab4e85026a542a/python_ember_mug-1.6.0b2.tar.gz", hash = "sha256:9cb5e7ac36cec882d34ae544b6887769b06fc5b7355e1f691fea7bf0e27b8872", size = 24376, upload-time = "2026-12-14T00:28:26.768Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/53/38/68d9cad6f8951cffc60402f39a83332b1e25351ea9d3bbda13c94e6289ab/python_ember_mug-1.5.2.tar.gz", hash = "sha256:979acd666f9304ecb5fed68b7991f418ebad15114df5f2d3e244f2bd82ca8b83", size = 23927, upload-time = "2026-12-14T00:28:16.72Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/13/c1/c71b78837df204d1068e2949436273aa1923a493736c316705dd50ea0495/python_ember_mug-1.6.0b2-py3-none-any.whl", hash = "sha256:242021812799d2f9422982a042dc34760b80f0b6273a69a264f0b741d25487dc", size = 29292, upload-time = "2026-12-14T00:28:27.366Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/cb/6c9c0154a975c585f5f8fa2382c1296c175cf4f5f6183906712b135d907c/python_ember_mug-1.5.2-py3-none-any.whl", hash = "sha256:bd5a39b9f29c0269bf04b88578a2e1b61db14c0d055bce405163948413890396", size = 28663, upload-time = "2026-12-14T00:28:17.648Z" },
 ]
 
 [[package]]

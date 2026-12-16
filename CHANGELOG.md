@@ -6,6 +6,7 @@
 - **The mug is now paired on macOS.** Before, the mug connected but macOS never stored a pairing, so it only reconnected while in pairing mode. macOS pairs when a protected value is read (the DSK, now read again on every connect) and then asks the user to confirm with a "Connection Request" dialog, but only shows it to a signed app bundle registered as a regular app. The bundle now has a native launcher that runs Python in its own process and is no longer marked `LSUIElement` (the app still hides its Dock icon in code).
 
 ### Changed
+- Requires the stable `python-ember-mug>=1.5.1` instead of the 1.6.0 beta, which turned out not to be needed.
 - Removed the setup window (and *Set Up Mug…*, *Reconnect* in the menu, and `--setup`): the app finds the mug by itself, remembers its address, and macOS asks to confirm pairing on first connect. Units and the name are in the menu.
 - Removed the unreachable "Temperature History" window and merged duplicated helpers in the drink-log renderers. Added 450+ tests (coverage 19% → 94%).
 - Stricter tooling, checked in CI: Ruff with every rule enabled (McCabe complexity at most 5, docstrings on everything public), `pyrefly` in strict mode, and a 90% coverage gate. Long functions were split into small ones, and a few options (`use_f`, `burst`, `enabled`…) are now keyword-only.
